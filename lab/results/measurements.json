@@ -1,0 +1,232 @@
+{
+  "captured_at": "2026-12-02T17:14:12.780580+07:00",
+  "verification_started_at": "2026-12-02T17:13:13.021297+07:00",
+  "verification_finished_at": "2026-12-02T17:13:16.701243+07:00",
+  "base_commit": "a48b062756478b15f392eddf489dfef4789abcc8",
+  "submission_commit": null,
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "pytest": "8.4.2",
+      "pluggy": "1.7.0",
+      "packaging": "26.4",
+      "iniconfig": "2.3.1",
+      "colorama": "0.4.6",
+      "pygments": "2.21.0"
+    }
+  },
+  "provenance": {
+    "source": "Day18_Data_Pipelines_Code_Reference/lab/src/template.py supplied by the user; header declares AI-assisted study reference",
+    "overlay_integrated_without_changes": true,
+    "public_function_signatures_match_starter": true
+  },
+  "sha256": {
+    "lab/src/template.py": "9be59aa7615d375db3d2ead0d202b88e7702d612640c061f40405eb3fa5e700f",
+    "lab/src/pipeline_engine.py": "d70ebe76622f80831498e1314ed3cb927892b484fdb71ba439658ebc60c8f580",
+    "lab/config/FROZEN.sha256": "1927269bc2a6cd7e8d2818945bd1582bf9d6b157a9d147e69143da221e20eac2",
+    "lab/raw-data/logix_shipments_seed.json": "e41ad0ab70d1ac359c6a82fc8899cc6e6471eb250d579da123c4c9acbbb88878",
+    "lab/raw-data/logix_cod_events.jsonl": "3546ad9c595186e1c0996c2b9a885a9cc25f5ea2eb93ec7ff7af51df2b39fc82",
+    "lab/raw-data/schema_versions.json": "96827c9356b8e91cb90e3c7ed336ba6bb5eab5bd48c9873d748817838d22351b"
+  },
+  "checks": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "lab/tools/check_frozen.py"
+      ],
+      "log": "frozen.txt",
+      "exit_code": 0,
+      "log_sha256": "d5cbf1a0785e156ae0117df860478bec83a3215d7292e9ee5e2aa75878d1c527"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "lab/src/template.py"
+      ],
+      "log": "smoke.txt",
+      "exit_code": 0,
+      "log_sha256": "80024874452683867681608624c965130e0001bd229696a0fe3e775028aa30e0"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "lab/tools/test_lab.py",
+        "lab/tests/autograder",
+        "-v"
+      ],
+      "log": "pytest-core.txt",
+      "exit_code": 0,
+      "log_sha256": "4b5c8379d92c338ba3a705ecf1ee9c065208088d2dfc89eff28aab0d8fc4c9ac"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "lab/tools/test_lab.py",
+        "lab/tests/test_edge_cases.py",
+        "lab/tests/test_frozen.py",
+        "-v"
+      ],
+      "log": "pytest-edge.txt",
+      "exit_code": 0,
+      "log_sha256": "093b07fe22987c94b36ceeaabc6c5584a8104141e9078ecfcb3aee647382e4af"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "lab/tools/test_lab.py",
+        "lab/tests/test_content_scope.py",
+        "-v"
+      ],
+      "log": "pytest-content.txt",
+      "exit_code": 0,
+      "log_sha256": "6bf0a2be63c5b16539e9522876cb5a32d590f184928095556e1027f442545c97",
+      "last_checked_at": "2026-12-02T17:16:32.508960+07:00"
+    }
+  ],
+  "measurements": {
+    "M1 Delete Visibility": {
+      "batch_shipment_ids": [
+        "LX-1001",
+        "LX-1002",
+        "LX-1003",
+        "LX-1004",
+        "LX-1005",
+        "LX-1006",
+        "LX-1007",
+        "LX-1008",
+        "LX-HOP-001"
+      ],
+      "batch_saw_delete": false,
+      "batch_saw_intermediate_failed": false,
+      "cdc_delete_events": [
+        {
+          "key": "LX-DEL-001",
+          "value": {
+            "op": "d",
+            "lsn": 14,
+            "ts_ms": 1764657904000,
+            "before": {
+              "cod_amount_vnd": 1500000,
+              "depot_id": "HN-CG",
+              "shipment_id": "LX-DEL-001",
+              "status": "CREATED",
+              "updated_at_ms": 1764657900000
+            },
+            "after": null,
+            "source": {
+              "db": "logix_ops",
+              "table": "cod_shipments"
+            }
+          }
+        }
+      ],
+      "tombstone_events": [
+        {
+          "key": "LX-DEL-001",
+          "value": null
+        }
+      ],
+      "cdc_hop_statuses": [
+        "CREATED",
+        "IN_TRANSIT",
+        "DELIVERY_FAILED",
+        "COD_COLLECTED"
+      ]
+    },
+    "M3 Crash & Replay": {
+      "golden_count": 5,
+      "golden_total_cod_vnd": 2650000,
+      "golden_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+      "merge_count": 5,
+      "merge_total_cod_vnd": 2650000,
+      "merge_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+      "merge_matches_golden": true,
+      "append_count": 16,
+      "append_total_cod_vnd": 10900000,
+      "append_sha256": "dee53df504e0ee3aac0a9cf1693b59cbd8e6546148a0b3c4fa2dfb324e94b65b",
+      "append_corrupted": true,
+      "append_baseline_count": 12,
+      "append_baseline_total_cod_vnd": 7850000,
+      "append_baseline_sha256": "36500a95a427a657bf933683aac3d732066c0058c726718eccfc95d3eb9b17a9",
+      "replay_extra_rows": 4
+    },
+    "M4 Slot Hygiene": {
+      "lag_while_paused_bytes": 50918,
+      "alert_triggered": true,
+      "lag_after_heartbeat_bytes": 0,
+      "retained_wal_after_drop_bytes": 0
+    },
+    "M5 v1_baseline": {
+      "compatible": true,
+      "registered_version": 1,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "M5 v2_additive_with_default": {
+      "compatible": true,
+      "registered_version": 2,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "M5 v3_breaking_required_no_default": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "customs_clearance_code"
+      ],
+      "reasons": [
+        "customs_clearance_code: new required field without default"
+      ]
+    },
+    "M5 v4_breaking_type_change": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "cod_amount_vnd"
+      ],
+      "reasons": [
+        "cod_amount_vnd: type changed from int to string"
+      ]
+    },
+    "M2 Outbox Atomic": {
+      "input_seed_row_index": 0,
+      "committed": true,
+      "orders_after_commit": 1,
+      "outbox_after_commit": 1,
+      "injected_failure": "Simulated mid-transaction failure",
+      "orders_after_rollback": 0,
+      "outbox_after_rollback": 0,
+      "routed_message": {
+        "topic": "logix.outbox.event.Shipment",
+        "key": "LX-1001",
+        "partition": 1,
+        "offset": 0,
+        "headers": {
+          "event_id": "evt-LX-1001",
+          "event_type": "ShipmentCreated"
+        },
+        "value": {
+          "cod_amount_vnd": 450000,
+          "depot_id": "HN-CG",
+          "shipment_id": "LX-1001",
+          "status": "CREATED",
+          "updated_at_ms": 1764655200000
+        }
+      }
+    }
+  },
+  "m3_comparison": {
+    "crash_after_n": 4,
+    "append_baseline_extra_rows_vs_golden": 7,
+    "append_baseline_extra_cod_vs_golden_vnd": 5200000,
+    "replay_extra_rows": 4,
+    "replay_extra_cod_vnd": 3050000
+  },
+  "limitations": [
+    "Local SQLite/broker/WAL/registry simulation; no running Postgres/Kafka/Debezium cluster tested.",
+    "Test results are local verification, not an official grade or an LMS submission.",
+    "Report is AI-assisted and requires the learner to review and explain it."
+  ],
+  "documentation_rechecked_at": "2026-12-02T17:16:32.508960+07:00"
+}

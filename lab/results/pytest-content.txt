@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\7560\Desktop\AITC\K5-L3L4-Track2-DAY18-NguyenBinhAn-2A202603606-Data-Pipelines\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\7560\Desktop\AITC\K5-L3L4-Track2-DAY18-NguyenBinhAn-2A202603606-Data-Pipelines
+configfile: lab\config\pytest.ini
+collecting ... collected 5 items
+
+lab/tests/test_content_scope.py::test_package_materials_only_use_its_own_lesson_identity PASSED [ 20%]
+lab/tests/test_content_scope.py::test_results_require_only_the_assigned_lab_deliverables PASSED [ 40%]
+lab/tests/test_content_scope.py::test_guide_code_uses_elements_defined_by_its_own_scene PASSED [ 60%]
+lab/tests/test_content_scope.py::test_document_links_and_rendering_assets_stay_inside_this_repository PASSED [ 80%]
+lab/tests/test_content_scope.py::test_dependencies_and_test_configuration_belong_to_this_lab PASSED [100%]
+
+============================== 5 passed in 0.05s ==============================
